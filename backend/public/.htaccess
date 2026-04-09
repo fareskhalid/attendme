@@ -1,0 +1,9 @@
+RewriteEngine On
+
+# Apache often does not pass Authorization to PHP; expose it for Bearer tokens.
+RewriteCond %{HTTP:Authorization} ^(.+)$
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%1]
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [QSA,L]
